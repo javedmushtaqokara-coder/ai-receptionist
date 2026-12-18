@@ -134,6 +134,21 @@ Whenever the owner gives a platform and an API key:
 - Before every client build, read `/docs/<platform>/CAPABILITIES.md` instead
   of the live docs.
 
+## Money: ask before spending (owner's rule, 2026-12-18)
+
+- **Never spend credits or money without asking the owner first**, even for
+  testing. That includes playground completions, model speed tests,
+  simulation and batch tests, web calls, phone calls, buying numbers, and
+  anything else Retell or another service bills.
+- **Free, so go ahead:** reading docs and sites, creating and updating agents,
+  LLMs, knowledge bases, test-case definitions and integrations, publishing,
+  and read-only API calls.
+- Before any paid step, say in one line what it is and roughly how many
+  calls it needs, then wait for a yes. If the owner says it's practice,
+  skip paid tests entirely and list them under "Couldn't do (paid, skipped)".
+- Model choice without paid timing: use the measured table in
+  `/docs/retell/CAPABILITIES.md` (gpt-6-luna fast, backup claude-5.5-haiku).
+
 ## Retell workspaces
 
 - A Retell API key only works in the workspace it was created in.
