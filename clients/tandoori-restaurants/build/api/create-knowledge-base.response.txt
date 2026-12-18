@@ -1,0 +1,2 @@
+{"knowledge_base_id":"knowledge_base_327e9fb92cdcbe38","knowledge_base_name":"Tandoori branches and menus","auto_crawling_paths":[],"enable_auto_refresh":false,"max_chunk_size":2000,"status":"in_progress","user_modified_timestamp":1797624260776,"ingestion_limits":{"files":25,"texts":50,"urls":200},"remaining_ingestion_quota":{"files":50,"texts":55,"urls":700}}
+HTTP 201

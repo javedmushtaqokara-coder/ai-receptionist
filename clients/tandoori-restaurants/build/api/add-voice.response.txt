@@ -1,0 +1,2 @@
+{"voice_id":"custom_voice_3b5557a332f328a6468fa376c4","voice_type":"custom","voice_name":"Hina Urdu Pakistani","provider":"elevenlabs","avatar_url":"https://retell-utils-public.s3.us-west-2.amazonaws.com/customvoice-icon.png","preview_audio_url":"https://retell-utils-public.s3.us-west-2.amazonaws.com/custom_voice_3b5557a332f328a6468fa376c4.mp3"}
+HTTP 201

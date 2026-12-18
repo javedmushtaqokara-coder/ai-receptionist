@@ -217,6 +217,21 @@ Text tests are billed per message, and voice tests per minute at production rate
   `<baseURL>/webrtc-proxy/<call_id>/v1/webrtc/sessions[/<id>]` (POST, PATCH,
   DELETE) with the call's own access token. Pass those through unchanged. The
   test page's `proxy.mjs` does this.
+- **Urdu / Pakistan (learned 2026-12-18):** language `ur-IN` works for
+  speech recognition. Platform voices don't speak Urdu well; search community
+  voices (`POST /search-community-voice` with "Urdu", provider elevenlabs),
+  for example "Hina - Urdu pakistani accent" (`qdco8xGXiMJZ4OMhnmh8`). Add it
+  with `/add-community-voice` (needs `public_user_id`). Community voices
+  need `fallback_voice_ids` from a **different provider** (e.g. openai-Monika).
+  gpt-6-luna writes fluent Urdu script. **Pakistan is not in Retell's
+  telephony list**: no PK numbers, no calls or transfers to +92. A Pakistani
+  line needs a SIP trunk and `import-phone-number`.
+- **Knowledge base limits:** under 50 texts per knowledge base (total, not
+  per request); chunk 600–2000 characters. Menus from PDFs should be
+  converted to clean "Dish: Rs price" lines, with the branch name (in English
+  and the caller's language) in every chunk, otherwise retrieval mixes up
+  branches. `kb_config.kb_instruction` (not in the published schema) is
+  accepted and shapes the search query (e.g. "write the query in English").
 - Workspace API keys can stop working ("Invalid API Key") if the owner
   deletes them; ask for a new key, and check `get-api-key-info` before every
   build.

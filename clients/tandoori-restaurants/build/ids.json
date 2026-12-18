@@ -1,0 +1,15 @@
+{
+  "platform": "retell",
+  "retell_workspace": "Test Calling Agent (org_fn1ZqnGmkpiYIRyX)",
+  "retell_key_env": "RETELL_API_KEY_TEST",
+  "agent_id": "agent_7af2822664eeab6139651c99bb",
+  "agent_version_published": 0,
+  "llm_id": "llm_901f6b64592dbfaaf5446e68effb",
+  "knowledge_base_id": "knowledge_base_3dd550f0730dfcd4",
+  "voice_id": "custom_voice_3b5557a332f328a6468fa376c4 (ElevenLabs community voice 'Hina - Urdu pakistani accent')",
+  "fallback_voice_ids": ["openai-Monika"],
+  "language": "ur-IN",
+  "model": "gpt-6-luna (fast) + backup claude-5.5-haiku",
+  "phone_number": null,
+  "test_case_definition_ids_file": "api/test-case-ids.txt"
+}

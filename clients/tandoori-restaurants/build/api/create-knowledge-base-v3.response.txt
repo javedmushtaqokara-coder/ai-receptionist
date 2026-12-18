@@ -1,0 +1,2 @@
+{"knowledge_base_id":"knowledge_base_3dd550f0730dfcd4","knowledge_base_name":"Tandoori menus v3","auto_crawling_paths":[],"enable_auto_refresh":false,"max_chunk_size":2000,"status":"in_progress","user_modified_timestamp":1797624560294,"ingestion_limits":{"files":25,"texts":50,"urls":200},"remaining_ingestion_quota":{"files":50,"texts":59,"urls":700}}
+HTTP 201

@@ -1,0 +1,2 @@
+{"status":"error","message":"too many texts, please reduce the number of texts to below 50"}
+HTTP 400

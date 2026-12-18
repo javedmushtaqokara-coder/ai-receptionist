@@ -1,0 +1,125 @@
+{
+  "agent_name": "Tandoori Urdu Assistant",
+  "response_engine": {
+    "type": "retell-llm",
+    "llm_id": "llm_901f6b64592dbfaaf5446e68effb"
+  },
+  "voice_id": "custom_voice_3b5557a332f328a6468fa376c4",
+  "fallback_voice_ids": [
+    "openai-Monika"
+  ],
+  "language": "ur-IN",
+  "timezone": "Asia/Karachi",
+  "boosted_keywords": [
+    "Tandoori",
+    "karahi",
+    "handi",
+    "biryani",
+    "Reshmi Kabab",
+    "Sher Khan",
+    "Qalmi Tikka",
+    "Chargha",
+    "Malai Boti",
+    "naan",
+    "Orchid Marquee",
+    "G-8",
+    "F-10",
+    "Faisal Town",
+    "PWD",
+    "Bhara Kahu",
+    "DHA",
+    "Wah Cantt",
+    "Kohinoor",
+    "Jhelum",
+    "Muzaffarabad",
+    "Kalam"
+  ],
+  "enable_dnc_detection": true,
+  "end_call_after_silence_ms": 30000,
+  "max_call_duration_ms": 900000,
+  "post_call_analysis_data": [
+    {
+      "type": "string",
+      "name": "caller_name",
+      "description": "Caller's name."
+    },
+    {
+      "type": "string",
+      "name": "callback_number",
+      "description": "Callback number the caller confirmed."
+    },
+    {
+      "type": "enum",
+      "name": "call_type",
+      "description": "Main purpose.",
+      "choices": [
+        "delivery_order",
+        "takeaway_order",
+        "table_reservation",
+        "menu_or_price_question",
+        "branch_info",
+        "catering",
+        "marquee_booking",
+        "cafeteria_or_franchise",
+        "complaint",
+        "job_or_supplier",
+        "spam_or_wrong_number",
+        "other"
+      ]
+    },
+    {
+      "type": "enum",
+      "name": "branch",
+      "description": "Branch discussed.",
+      "choices": [
+        "G-8 Islamabad",
+        "F-10 Islamabad",
+        "Faisal Town Islamabad",
+        "PWD Islamabad",
+        "Bhara Kahu Islamabad",
+        "DHA 1 Rawalpindi",
+        "New City Wah Cantt",
+        "Kohinoor City Faisalabad",
+        "Jhelum",
+        "Muzaffarabad",
+        "Kalam Swat",
+        "none"
+      ]
+    },
+    {
+      "type": "string",
+      "name": "order_items",
+      "description": "For orders: each item with quantity and half or full, in English."
+    },
+    {
+      "type": "number",
+      "name": "order_estimated_total",
+      "description": "Approximate total in PKR from menu prices, before taxes and delivery."
+    },
+    {
+      "type": "string",
+      "name": "delivery_address",
+      "description": "Delivery address with landmark, or 'takeaway' with pickup time."
+    },
+    {
+      "type": "string",
+      "name": "reservation_details",
+      "description": "For reservations: date, time and number of people."
+    },
+    {
+      "type": "string",
+      "name": "event_details",
+      "description": "For catering or marquee: event type, date, guests, city, venue or hall, and menu wishes."
+    },
+    {
+      "type": "boolean",
+      "name": "needs_callback",
+      "description": "True if the branch or team must call back to confirm or follow up."
+    },
+    {
+      "type": "string",
+      "name": "summary_english",
+      "description": "Two-sentence summary of the call in English for the manager."
+    }
+  ]
+}
