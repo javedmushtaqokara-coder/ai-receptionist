@@ -134,6 +134,13 @@ Whenever the owner gives a platform and an API key:
 - Before every client build, read `/docs/<platform>/CAPABILITIES.md` instead
   of the live docs.
 
+## Scope of this folder (owner's rule, 2026-12-19)
+
+This folder and repository are **only for voice agent work**: research,
+building, testing and reporting on AI receptionists. Other work the owner
+asks for (marketing videos, content, designs and so on) goes in the
+scratchpad or another location the owner names. Never put it here.
+
 ## Money: ask before spending (owner's rule, 2026-12-18)
 
 - **Never spend credits or money without asking the owner first**, even for
