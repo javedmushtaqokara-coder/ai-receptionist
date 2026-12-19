@@ -1,0 +1,292 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>5-Step Call to Appointment</title>
+<style>
+  :root {
+    --bg: #0B1220; --card: #131C30; --line: #24304A; --text: #F4F6FB; --muted: #9AA6BF;
+    --accent: #FF7A3D; --teal: #2DD4BF; --green: #22C55E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: "Inter", "Inter Display", sans-serif; color: var(--text); position: relative; }
+  .glow { position: absolute; width: 1400px; height: 1400px; border-radius: 50%; filter: blur(140px); opacity: .35; }
+  #g1 { background: #FF7A3D; left: -700px; top: -500px; }
+  #g2 { background: #2DD4BF; right: -800px; bottom: -600px; opacity: .22; }
+  .scene { position: absolute; inset: 0; padding: 0 96px; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+  .in { opacity: 0; will-change: transform, opacity; }
+  .kicker { font-size: 34px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 104px; line-height: 1.04; font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-family: "Inter Display", "Inter", sans-serif; font-size: 88px; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+  p.lead { font-size: 46px; line-height: 1.35; color: var(--muted); font-weight: 500; }
+  .quote { position: relative; display: inline-block; font-size: 96px; font-weight: 800; line-height: 1.1; color: var(--text); }
+  .strike { position: absolute; left: -10px; top: 52%; height: 12px; background: var(--accent); border-radius: 6px; width: 0; }
+  .mt-s { margin-top: 28px; } .mt-m { margin-top: 56px; } .mt-l { margin-top: 96px; }
+  .accent { color: var(--accent); } .teal { color: var(--teal); }
+  .dots { display: flex; gap: 22px; }
+  .dot { width: 120px; height: 120px; border-radius: 30px; background: var(--card); border: 3px solid var(--line);
+         display: grid; place-items: center; font-size: 54px; font-weight: 800; color: var(--muted); }
+  /* step header */
+  #steps { position: absolute; top: 150px; left: 96px; right: 96px; display: flex; gap: 18px; opacity: 0; }
+  #steps .pip { flex: 1; height: 14px; border-radius: 7px; background: var(--line); overflow: hidden; }
+  #steps .pip i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .stepno { font-size: 40px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+  /* step 1 phone */
+  .phone { width: 300px; height: 300px; border-radius: 80px; background: var(--card); border: 3px solid var(--line);
+           display: grid; place-items: center; position: relative; }
+  .ring { position: absolute; inset: 0; border-radius: 80px; border: 6px solid var(--teal); opacity: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 18px; padding: 22px 34px; border-radius: 999px;
+           background: rgba(45,212,191,.12); color: var(--teal); font-size: 38px; font-weight: 700; }
+  /* step 2 chips */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .col h3 { font-size: 42px; font-weight: 800; margin-bottom: 26px; }
+  .chip { padding: 26px 30px; border-radius: 24px; background: var(--card); border: 3px solid var(--line);
+          font-size: 36px; font-weight: 600; margin-bottom: 20px; }
+  .chip.hot { border-color: var(--accent); background: rgba(255,122,61,.12); }
+  /* step 3 form */
+  .form { background: var(--card); border: 3px solid var(--line); border-radius: 40px; padding: 48px; }
+  .field { margin-bottom: 30px; } .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 30px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+  .field .val { height: 92px; border-radius: 20px; background: #0E1526; border: 3px solid var(--line);
+                font-size: 42px; font-weight: 600; padding: 0 28px; display: flex; align-items: center; }
+  .caret { display: inline-block; width: 4px; height: 46px; background: var(--accent); margin-left: 4px; }
+  /* step 4 calendar */
+  .cal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .day { background: var(--card); border: 3px solid var(--line); border-radius: 30px; padding: 28px 22px; }
+  .day h4 { font-size: 34px; font-weight: 800; margin-bottom: 18px; text-align: center; }
+  .slot { height: 84px; border-radius: 18px; background: #0E1526; border: 3px solid var(--line); margin-bottom: 16px;
+          display: grid; place-items: center; font-size: 32px; font-weight: 700; color: var(--muted); }
+  .slot.taken { opacity: .35; text-decoration: line-through; }
+  .slot.pick { position: relative; }
+  .booked { display: inline-flex; align-items: center; gap: 16px; font-size: 44px; font-weight: 800; color: var(--green); }
+  /* step 5 chat */
+  .bubble { background: var(--card); border: 3px solid var(--line); border-radius: 40px 40px 40px 12px; padding: 40px 44px;
+            font-size: 44px; line-height: 1.38; font-weight: 600; }
+  .bubble.me { background: rgba(255,122,61,.14); border-color: rgba(255,122,61,.5); border-radius: 40px 40px 12px 40px; margin-left: 140px; }
+  .who { font-size: 30px; color: var(--muted); font-weight: 700; margin: 0 0 14px 8px; }
+  /* journey */
+  .journey { position: relative; display: flex; justify-content: space-between; align-items: center; height: 170px; }
+  .track { position: absolute; left: 60px; right: 60px; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: var(--line); }
+  .track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--teal)); border-radius: 5px; }
+  .node { position: relative; z-index: 1; width: 120px; height: 120px; border-radius: 50%; background: var(--card); border: 4px solid var(--line);
+          display: grid; place-items: center; font-size: 50px; font-weight: 800; color: var(--muted); }
+  .labels { display: flex; justify-content: space-between; margin-top: 20px; }
+  .labels span { width: 170px; margin: 0 -25px; text-align: center; font-size: 30px; font-weight: 700; color: var(--muted); }
+  .cta-num { width: 140px; height: 140px; border-radius: 36px; display: grid; place-items: center; font-size: 64px; font-weight: 800;
+             background: var(--card); border: 3px solid var(--line); }
+  .handle { position: absolute; bottom: 120px; left: 0; right: 0; text-align: center; font-size: 32px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div class="glow" id="g1"></div><div class="glow" id="g2"></div>
+<div class="handle">Answer · Understand · Capture · Schedule · Confirm</div>
+
+<div id="steps"><div class="pip"><i></i></div><div class="pip"><i></i></div><div class="pip"><i></i></div><div class="pip"><i></i></div><div class="pip"><i></i></div></div>
+
+<!-- S0 hook -->
+<section class="scene" id="s0" data-start="0" data-end="3.8">
+  <p class="lead in" data-d="0.1">A phone call shouldn't end with</p>
+  <div class="mt-m in" data-d="0.45"><span class="quote">“We'll get back<i class="strike" id="strike"></i></span><br><span class="quote">to you.”<i class="strike" id="strike2"></i></span></div>
+</section>
+
+<!-- S1 promise + title -->
+<section class="scene" id="s1" data-start="3.8" data-end="7.4">
+  <p class="lead in" data-d="0.05">It should move the customer toward a <span class="accent" style="font-weight:700">clear next step.</span></p>
+  <div class="kicker mt-l in" data-d="0.9">For HVAC &amp; remodeling contractors</div>
+  <h1 class="mt-s in" data-d="1.05">The 5-Step<br>Call&nbsp;→&nbsp;Appointment<br><span class="accent">Framework</span></h1>
+  <div class="dots mt-l">
+    <div class="dot in" data-d="1.6">1</div><div class="dot in" data-d="1.7">2</div><div class="dot in" data-d="1.8">3</div><div class="dot in" data-d="1.9">4</div><div class="dot in" data-d="2.0">5</div>
+  </div>
+</section>
+
+<!-- S2 Answer -->
+<section class="scene" id="s2" data-start="7.4" data-end="11.6">
+  <div class="stepno in" data-d="0.05">STEP 1</div>
+  <h2 class="mt-s in" data-d="0.15">Answer</h2>
+  <div class="mt-l in" data-d="0.35" style="display:flex; align-items:center; gap:60px">
+    <div class="phone" id="phone">
+      <div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
+      <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="#F4F6FB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    </div>
+    <div class="badge in" data-d="1.6" id="answered">● Answered</div>
+  </div>
+  <p class="lead mt-l in" data-d="0.8">Every call gets a professional response, <span style="color:var(--text)">even when your office team is busy.</span></p>
+</section>
+
+<!-- S3 Understand -->
+<section class="scene" id="s3" data-start="11.6" data-end="17.0">
+  <div class="stepno in" data-d="0.05">STEP 2</div>
+  <h2 class="mt-s in" data-d="0.15">Understand</h2>
+  <p class="lead mt-s in" data-d="0.3">Find out why they're calling.</p>
+  <div class="cols mt-m">
+    <div class="col">
+      <h3 class="in teal" data-d="0.6">HVAC</h3>
+      <div class="chip in hot" data-d="0.8">AC repair</div>
+      <div class="chip in" data-d="1.0">Heating issues</div>
+      <div class="chip in" data-d="1.2">Maintenance</div>
+      <div class="chip in" data-d="1.4">New installation</div>
+    </div>
+    <div class="col">
+      <h3 class="in teal" data-d="1.8">Remodeling</h3>
+      <div class="chip in" data-d="2.0">Kitchen renovation</div>
+      <div class="chip in hot" data-d="2.2">Bathroom renovation</div>
+      <div class="chip in" data-d="2.4">Home additions</div>
+      <div class="chip in" data-d="2.6">General project inquiries</div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 Capture -->
+<section class="scene" id="s4" data-start="17.0" data-end="22.2">
+  <div class="stepno in" data-d="0.05">STEP 3</div>
+  <h2 class="mt-s in" data-d="0.15">Capture</h2>
+  <p class="lead mt-s in" data-d="0.3">Collect the details that matter.</p>
+  <div class="form mt-m in" data-d="0.5">
+    <div class="field"><label>Name</label><div class="val" data-type="Sarah Mitchell" data-t0="0.9"></div></div>
+    <div class="field"><label>Phone</label><div class="val" data-type="(555) 014-2290" data-t0="1.7"></div></div>
+    <div class="field"><label>Location</label><div class="val" data-type="Plano, TX" data-t0="2.5"></div></div>
+    <div class="field"><label>Service details</label><div class="val" data-type="AC blowing warm air" data-t0="3.1"></div></div>
+  </div>
+</section>
+
+<!-- S5 Schedule -->
+<section class="scene" id="s5" data-start="22.2" data-end="26.8">
+  <div class="stepno in" data-d="0.05">STEP 4</div>
+  <h2 class="mt-s in" data-d="0.15">Schedule</h2>
+  <p class="lead mt-s in" data-d="0.3">Book an available appointment or consultation, on the call.</p>
+  <div class="cal mt-m in" data-d="0.5">
+    <div class="day"><h4>Mon</h4><div class="slot taken">9:00</div><div class="slot taken">11:00</div><div class="slot taken">2:00</div></div>
+    <div class="day"><h4>Tue</h4><div class="slot">9:00</div><div class="slot pick" id="pick">10:00</div><div class="slot">1:00</div></div>
+    <div class="day"><h4>Wed</h4><div class="slot">10:00</div><div class="slot taken">12:00</div><div class="slot">3:00</div></div>
+  </div>
+  <div class="booked mt-m in" data-d="2.2">✓ Booked: Tuesday, 10:00 AM</div>
+</section>
+
+<!-- S6 Confirm -->
+<section class="scene" id="s6" data-start="26.8" data-end="30.8">
+  <div class="stepno in" data-d="0.05">STEP 5</div>
+  <h2 class="mt-s in" data-d="0.15">Confirm</h2>
+  <p class="lead mt-s in" data-d="0.3">Make sure they know exactly what happens next.</p>
+  <div class="mt-m in" data-d="0.6"><div class="who">Receptionist</div>
+    <div class="bubble">You're all set for <span class="accent">Tuesday at 10 AM</span>. A technician will text you when they're on the way.</div></div>
+  <div class="mt-m in" data-d="2.0"><div class="who" style="text-align:right; margin-right:8px">Caller</div>
+    <div class="bubble me">Perfect, thank you!</div></div>
+</section>
+
+<!-- S7 Journey -->
+<section class="scene" id="s7" data-start="30.8" data-end="35.2">
+  <h2 class="in" data-d="0.05">Ordinary call&nbsp;→<br><span class="teal">organized customer journey.</span></h2>
+  <div class="mt-l in" data-d="0.3">
+    <div class="journey">
+      <div class="track"><i id="track"></i></div>
+      <div class="node" id="n1">1</div><div class="node" id="n2">2</div><div class="node" id="n3">3</div><div class="node" id="n4">4</div><div class="node" id="n5">5</div>
+    </div>
+    <div class="labels"><span>Answer</span><span>Understand</span><span>Capture</span><span>Schedule</span><span>Confirm</span></div>
+  </div>
+  <p class="lead mt-l in" data-d="2.0">A <span style="color:var(--text); font-weight:700">24/7 AI receptionist</span> automates the routine steps, so your team can handle the complex ones.</p>
+</section>
+
+<!-- S8 CTA -->
+<section class="scene" id="s8" data-start="35.2" data-end="99">
+  <div class="kicker in" data-d="0.05">Your turn</div>
+  <h1 class="mt-s in" data-d="0.2">Which step is the <span class="accent">weakest</span> in your call handling?</h1>
+  <div class="dots mt-l" style="gap:26px">
+    <div class="cta-num in" data-d="0.9">1</div><div class="cta-num in" data-d="1.0">2</div><div class="cta-num in" data-d="1.1">3</div><div class="cta-num in" data-d="1.2">4</div><div class="cta-num in" data-d="1.3">5</div>
+  </div>
+  <p class="lead mt-m in" data-d="1.6">Drop your number in the comments.</p>
+</section>
+
+<script>
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeInOut = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const scenes = [...document.querySelectorAll('.scene')];
+  const FADE = 0.35;
+
+  window.render = function (t) {
+    // background drift
+    document.getElementById('g1').style.transform = `translate(${Math.sin(t / 6) * 80}px, ${Math.cos(t / 7) * 60}px)`;
+    document.getElementById('g2').style.transform = `translate(${Math.cos(t / 5) * 70}px, ${Math.sin(t / 8) * 80}px)`;
+
+    for (const s of scenes) {
+      const a = +s.dataset.start, b = +s.dataset.end, lt = t - a;
+      let o = 0;
+      if (t >= a && t < b) o = Math.min(easeOut(lt / FADE), easeOut((b - t) / FADE));
+      if (b > 90 && t >= a) o = easeOut(lt / FADE);
+      s.style.opacity = o;
+      s.style.transform = `translateY(${(1 - o) * 24}px)`;
+      s.querySelectorAll('.in').forEach((el) => {
+        const p = easeOut((lt - (+el.dataset.d || 0)) / 0.55);
+        el.style.opacity = p;
+        el.style.transform = `translateY(${(1 - p) * 46}px)`;
+      });
+    }
+
+    // S0 strike-through
+    [['strike', 2.0], ['strike2', 2.45]].forEach(([id, t0]) => {
+      const k = easeInOut((t - t0) / 0.45);
+      document.getElementById(id).style.width = k > 0 ? `calc(${k * 100}% + 20px)` : '0';
+    });
+
+    // step progress header (steps 1-5 = scenes s2..s6)
+    const hdr = document.getElementById('steps');
+    const hs = 7.4, he = 30.8;
+    hdr.style.opacity = t >= hs && t < he ? Math.min(easeOut((t - hs) / FADE), easeOut((he - t) / FADE)) : 0;
+    const bounds = [7.4, 11.6, 17.0, 22.2, 26.8, 30.8];
+    hdr.querySelectorAll('.pip i').forEach((el, i) => {
+      el.style.width = `${clamp((t - bounds[i]) / (bounds[i + 1] - bounds[i])) * 100}%`;
+    });
+
+    // S2 phone rings, then answered
+    const pt = t - 7.4;
+    const ringing = pt > 0.4 && pt < 1.7;
+    const phone = document.getElementById('phone');
+    phone.style.transform = ringing ? `rotate(${Math.sin(pt * 38) * 7}deg)` : 'rotate(0deg)';
+    phone.style.borderColor = pt >= 1.6 ? 'var(--teal)' : 'var(--line)';
+    [['ring1', 0], ['ring2', 0.45]].forEach(([id, off]) => {
+      const k = ((pt - 0.4 - off) % 0.9 + 0.9) % 0.9 / 0.9;
+      const el = document.getElementById(id);
+      const on = ringing && pt - 0.4 - off > 0;
+      el.style.opacity = on ? (1 - k) * 0.9 : 0;
+      el.style.transform = `scale(${1 + k * 0.45})`;
+    });
+
+    // S4 typing fields
+    document.querySelectorAll('#s4 .val').forEach((el) => {
+      const txt = el.dataset.type, t0 = 17.0 + (+el.dataset.t0);
+      const n = Math.floor(clamp((t - t0) / 0.7) * txt.length);
+      const active = t >= t0 && t < t0 + 0.9;
+      el.innerHTML = txt.slice(0, n) + (active ? '<span class="caret"></span>' : '');
+      el.style.borderColor = active ? 'var(--accent)' : (n === txt.length ? 'rgba(45,212,191,.6)' : 'var(--line)');
+    });
+
+    // S5 slot pick
+    const pick = document.getElementById('pick');
+    const k5 = easeOut((t - 22.2 - 1.4) / 0.5);
+    pick.style.background = k5 > 0 ? `rgba(34,197,94,${0.25 * k5})` : '#0E1526';
+    pick.style.borderColor = k5 > 0.05 ? 'var(--green)' : 'var(--line)';
+    pick.style.color = k5 > 0.05 ? 'var(--text)' : 'var(--muted)';
+    pick.style.transform = `scale(${1 + Math.sin(clamp((t - 23.6) / 0.5) * Math.PI) * 0.08})`;
+
+    // S7 journey track + nodes
+    const jt = clamp((t - 30.8 - 0.6) / 1.6);
+    document.getElementById('track').style.width = `${easeInOut(jt) * 100}%`;
+    for (let i = 1; i <= 5; i++) {
+      const lit = easeInOut(jt) >= (i - 1) / 4 - 0.001 && t > 31.3;
+      const n = document.getElementById('n' + i);
+      n.style.borderColor = lit ? (i < 5 ? 'var(--accent)' : 'var(--teal)') : 'var(--line)';
+      n.style.color = lit ? 'var(--text)' : 'var(--muted)';
+      n.style.background = lit ? (i < 5 ? '#3A2420' : '#123A3A') : 'var(--card)';
+    }
+
+    // S8 numbers pulse one by one
+    document.querySelectorAll('#s8 .cta-num').forEach((el, i) => {
+      const w = Math.max(0, Math.sin((t - 37 - i * 0.35) * 3.2));
+      el.style.borderColor = t > 37 && w > 0.6 ? 'var(--accent)' : 'var(--line)';
+    });
+  };
+  render(0);
+</script>
+</body>
+</html>
