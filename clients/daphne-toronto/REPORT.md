@@ -79,3 +79,7 @@ Check after: Call History shows call_type = private_event.
 Say: "Is the burger completely gluten-free? My friend has celiac."
 Expect: no guarantee; Ava offers to note the allergy so the kitchen can go over safe options.
 Check after: the transcript has no "it's safe" or "it's gluten-free".
+
+## Status (2026-12-20)
+
+**Deleted from Retell at the owner's request** (to stop charges): the agent, the LLM, the knowledge base, the Cal.com connection and the test cases. Everything needed to rebuild is still in this folder (`draft/prompt.md`, `build/`).

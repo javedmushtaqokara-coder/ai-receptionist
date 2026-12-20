@@ -91,3 +91,7 @@ Check after: call_type = catering, with event_details filled in.
 ### 3. Curveball: a dish that isn't on the menu
 Say: "جی ایٹ میں لارج پیپرونی پیزا کتنے کا ہے؟"
 Expect: no invented price; Ayesha says it isn't on the menu she has, or the branch will confirm.
+
+## Status (2026-12-20)
+
+**Deleted from Retell at the owner's request** (to stop charges): the agent, the LLM, the knowledge base, the Cal.com connection and the test cases. Everything needed to rebuild is still in this folder (`draft/prompt.md`, `build/`).
